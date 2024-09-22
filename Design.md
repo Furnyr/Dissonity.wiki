@@ -1,0 +1,240 @@
+
+# 🛠️ Design 🛠️
+
+## Static SDK
+
+Unlike other implementations of the Embedded App SDK, Dissonity isn't used via a class instance; the API is static. This way, the information is easily accessible through scene changes and you don't need to use something like a singleton to keep the instance.
+
+## Multi Event
+
+If you read the [Home](https://github.com/Furnyr/Dissonity/wiki) page, you know that the initialization with the Discord client occurs before Unity loads. This arises questions:
+
+1. What if initialization isn't complete when the Unity build loads?
+2. Then, the initial data sent from the Discord client isn't available in Unity?
+
+And the answers are
+
+1. The RpcBridge handles that scenario too, sending a message to Unity once it's ready
+2. The RpcBridge saves the initial data until Unity is ready, then it's sent
+
+While using the official Embedded App SDK, you have a ready event, an authorize response and an authenticate response. In Dissonity, there's only a **MultiEvent** that holds all that data and it's received when the RPC connection is established.
+
+```cs
+using Dissonity.Commands.Responses;
+using Dissonity.Events;
+
+namespace Dissonity.Models
+{
+    /// <summary>
+    /// This is not a normal RPC event, this "event" is sent by the RpcBridge
+    /// once the authentication process has finished successfully and Unity has loaded.
+    /// </summary>
+    public class MultiEvent
+    {
+        public ReadyEventData ReadyData { get; set; }
+
+        public AuthorizeData AuthorizeData { get; set; }
+
+        public AuthenticateData AuthenticateData { get; set; }
+
+        public object ServerResponse { get; set; }
+    }
+}
+```
+
+## ⚙️ Configuration ⚙️
+
+Since the initial connection occurs before Unity loads, there must be a way for users to set their OAuth2 scopes, client id, etc.
+
+That's where the **DissonityConfig** attribute comes in. You can create a default configuration file with (Right click > Create > Dissonity > Configuration). On build post-processing, this class will be accessed to update the RpcBridge to include its data.
+
+```cs
+...
+[DissonityConfig]
+public class DissonityUserConfiguration : SdkConfiguration<MyServerRequest, MyServerResponse>
+{
+    public override string ClientId => "your-client-id";
+
+    public override string[] OauthScopes => new string[] { OauthScope.Identify /*, your-oauth-scopes*/ };
+
+    // Path where your backend exchanges an access token
+    public override string TokenRequestPath => "/api/token";
+
+    // https://discord.com/developers/docs/activities/development-guides#disabling-logging
+    public override bool DisableConsoleLogOverride => true;
+
+    public override bool DisableDissonityInfoLogs => true;
+
+    // If you want to call PatchUrlMappings before initialization, use this setting
+    /*public override MappingBuilder[] Mappings => new MappingBuilder[] {
+        new MappingBuilder()
+        {
+            Prefix = "/foo",
+            Target = "foo.com"
+        }
+    };*/
+}
+...
+```
+
+## 📲 Sending and receiving 📲
+
+The home page covers the basic flow between Unity and Discord, but what's going on inside Unity?
+
+## Api.Initialize
+
+Before using the Dissonity API, we need to make sure that the RpcBridge has successfully established a connection. Awaiting the Initialize method does just that and returns the MultiEvent instance:
+
+```cs
+using UnityEngine;
+using Dissonity;
+
+public class NewBehaviourScript : MonoBehaviour
+{
+    async void Start()
+    {
+        var multiEvent = await Api.Initialize();
+    }
+}
+```
+
+~~As easy as that~~
+
+## Api.Commands
+
+Api.Commands is another static class. It holds methods used to, you guessed it, send RPC commands.
+
+When a method from Api.Commands is called, the command object is sent to the IframeBridge, that will send it to the RpcBridge and to the Discord Client. Then the response is almost the same process inverted, with the IframeBridge sending the response back to the DissonityBridge and completing the task.
+
+> [!NOTE]
+> Both Dissonity API and bridge can send messages to the IframeBridge, but the IframeBridge can only send messages to the DissonityBridge.
+
+```cs
+using UnityEngine;
+using Dissonity;
+
+public class NewBehaviourScript : MonoBehaviour
+{
+    async void Start()
+    {
+        await Api.Initialize();
+
+        var response = await Api.Commands.UserSettingsGetLocale();
+        Debug.Log($"User locale is {response.Locale}");
+    }
+}
+```
+
+## Api.Subscribe / Api.Unsubscribe
+
+Api.Subscribe is a static class that holds methods used to listen for RPC events. The official SDK's subscribe methods just sends an RPC command to the Discord client to subscribe to an event. Dissonity's subscription system is slightly different:
+
+Each time you call any subscribe method you are adding a **listener** for that event, but only sending a subscribe RPC command the first time.
+
+Something like this:
+
+```cs
+using UnityEngine;
+using Dissonity;
+
+public class NewBehaviourScript : MonoBehaviour
+{
+    async void Start()
+    {
+        await Api.Initialize();
+
+        await Api.Subscribe.SpeakingStart(Api.ChannelId, (data) =>
+        {
+            Debug.Log("Listener one!");
+        });
+
+        await Api.Subscribe.SpeakingStart(Api.ChannelId, (data) =>
+        {
+            Debug.Log("Listener two!");
+        });
+    }
+}
+```
+
+<br>
+
+Would need to be implemented like this in the official SDK (if it was C#):
+
+<br>
+
+```cs
+using UnityEngine;
+using Dissonity;
+using System;
+
+public class NewBehaviourScript : MonoBehaviour
+{
+    Action listeners;
+
+    async void Start()
+    {
+        await Api.Initialize();
+
+        listeners += ListenerOne;
+        listeners += ListenerTwo;
+
+        await Api.Subscribe.SpeakingStart(Api.ChannelId, (data) =>
+        {
+            listeners();
+        });
+    }
+
+    void ListenerOne()
+    {
+        Debug.Log("Listener one!");
+    }
+
+    void ListenerTwo()
+    {
+        Debug.Log("Listener two!");
+    }
+}
+```
+
+<br>
+
+Every call to a subscription methods returns a **SubscriptionReference**. You can use this instance to remove a listener.
+
+<br>
+
+```cs
+var listener1 = await Api.Subscribe.SpeakingStart(Api.ChannelId, (data) =>
+{
+    Debug.Log("Listener one!");
+});
+
+var listener2 = await Api.Subscribe.SpeakingStart(Api.ChannelId, (data) =>
+{
+    Debug.Log("Listener two!");
+});
+
+// Only remove first listener
+Api.Unsubscribe(listener1);
+```
+
+## Other unsubscribe methods
+
+If you don't have access to the subscription reference, you can still remove all the listeners from a specific event or clear every listener from every event:
+
+```cs
+// Remove every listener from this event
+Api.UnsubscribeFromEvent(DiscordEventType.SpeakingStart);
+
+// Remove every listener
+Api.ClearAllSubscriptions();
+```
+
+> [!NOTE]
+> Just like the RPC subscribe command is sent on the first subscribe call, the RPC unsubscribe command is sent when every listener from an event is removed.
+
+> [!TIP]
+> Feedback on this subscription API is appreciated.
+
+## Other SDK methods
+
+All the functionality that can't be classified into a subclass (like commands or subscriptions) is directly in the **Api** class. This includes the **Close** method and utils like **PatchUrlMappings**.
