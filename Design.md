@@ -240,3 +240,15 @@ Api.ClearAllSubscriptions();
 ## Other SDK methods
 
 All the functionality that can't be classified into a subclass (like commands or subscriptions) is directly in the **Api** class. This includes the **Close** method and utils like **PatchUrlMappings**.
+
+<br>
+
+## Long or string?
+
+Discord ids (snowflakes) are strings, while permissions are longs.
+
+<br>
+
+## How much of the official SDK does Dissonity cover?
+
+Dissonity will cover all features from the official SDK or offer something to achieve the same. Currently, the only features that Dissonity doesn't cover are unreleased commands and events, **PermissionUtils** and **PriceUtils**.
