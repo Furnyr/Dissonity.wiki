@@ -3,7 +3,7 @@
 
 ## Static SDK
 
-Unlike other implementations of the Embedded App SDK, Dissonity isn't used via a class instance; the API is static. This way, the information is easily accessible through scene changes and you don't need to use something like a singleton to keep the instance.
+Unlike other implementations of the Embedded App SDK, Dissonity isn't used via a class instance; the API is static. This way, the information is easily accessible through scene changes and you don't need to use something like a singleton to keep access to the instance.
 
 ## Multi Event
 
@@ -127,7 +127,7 @@ public class NewBehaviourScript : MonoBehaviour
 
 ## Api.Subscribe / Api.Unsubscribe
 
-Api.Subscribe is a static class that holds methods used to listen for RPC events. The official SDK's subscribe methods just sends an RPC command to the Discord client to subscribe to an event. Dissonity's subscription system is slightly different:
+Api.Subscribe is a static class that holds methods used to listen for RPC events. The official SDK's subscribe methods always send an RPC command to the Discord client to subscribe to an event. Dissonity's subscription system is slightly different:
 
 Each time you call any subscribe method you are adding a **listener** for that event, but only sending a subscribe RPC command the first time.
 
@@ -143,11 +143,13 @@ public class NewBehaviourScript : MonoBehaviour
     {
         await Api.Initialize();
 
+        // RPC subscribe command only sent here
         await Api.Subscribe.SpeakingStart(Api.ChannelId, (data) =>
         {
             Debug.Log("Listener one!");
         });
 
+        // Already subscribed to event, just adds the listener
         await Api.Subscribe.SpeakingStart(Api.ChannelId, (data) =>
         {
             Debug.Log("Listener two!");
@@ -198,7 +200,7 @@ public class NewBehaviourScript : MonoBehaviour
 
 <br>
 
-Every call to a subscription methods returns a **SubscriptionReference**. You can use this instance to remove a listener.
+Every call to a subscription method returns a **SubscriptionReference**. You can use this instance to remove a listener.
 
 <br>
 
