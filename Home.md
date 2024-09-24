@@ -4,6 +4,9 @@
 > [!WARNING]
 This wiki documents version 2 for testers, which is currently in a **testing/alpha** phase. Everything here is subject to change and potentially unstable. <br> You should have some web technology knowledge before proceeding.
 
+> [!NOTE]
+> Dissonity is intended to be compatible with all LTS versions.
+
 # 🎮 Dissonity v2 Indev Home 🎮
 
 (to do: logo will be here)
@@ -42,7 +45,7 @@ Activities are just web pages inside iframes in the Discord client. Unity gives 
 
 ---
 
-Now, what if we actually want to have interaction with the Discord client? Like receiving the player's names, displaying rich presence, getting the user's locale... Then we need to:
+Now, what if we actually want to have interaction with the Discord client? Like receiving the players' names, displaying rich presence, getting the user's locale... Then we need to:
 
 1. Find a way to send messages to the Discord client
 2. Implement a handshake, authorization and authentication through RPC
@@ -76,12 +79,12 @@ I found that it's easier to display the game if it's inside another iframe, but 
 ---
 
 - RPC command: Message sent to the Discord client to execute an action
-- RPC event: Message send from the Discord client
+- RPC event: Message sent from the Discord client
 - Subscription: State where Dissonity is listening for certain RPC events, usually user-initiated.
 - Message bus: Structure that holds event listeners
 - Mock object: Structure that holds data that simulates the Discord client inside Unity
 - Mock mode: Mode where Dissonity interacts with the mock object instead of the Discord client
 
-I think that's a good breakdown, but still, it never hurts to know more
+I think that's a good breakdown, but still, it never hurts to know more.
 - https://discord.com/developers/docs/activities/overview
 - https://discord.com/developers/docs/activities/development-guides#activity-development-guides
