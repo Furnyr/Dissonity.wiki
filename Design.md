@@ -5,6 +5,18 @@
 
 Unlike other implementations of the Embedded App SDK, Dissonity isn't used via a class instance; the API is static. This way, the information is easily accessible through scene changes and you don't need to use something like a singleton to keep access to the instance.
 
+## Api properties
+
+Api properties expose data without the need of any RPC command.
+
+- [Query parameters](https://discord.com/developers/docs/activities/how-activities-work#activity-lifecycle) \*
+- Current user id
+- [Configuration](https://github.com/Furnyr/Dissonity/wiki/Design#%EF%B8%8F-configuration-%EF%B8%8F)
+- Initialized? boolean
+- IsMock? boolean.
+
+\* When [mock mode] is enabled, query parameters are getters for mock data.
+
 ## Multi Event
 
 If you read the [Home](https://github.com/Furnyr/Dissonity/wiki) page, you know that the initialization with the Discord client occurs before Unity loads. This arises questions:
@@ -49,7 +61,10 @@ Since the initial connection occurs before Unity loads, there must be a way for 
 That's where the **DissonityConfig** attribute comes in. You can create a default configuration file with (Right click > Create > Dissonity > Configuration). On build post-processing, this class will be accessed to update the RpcBridge to include its data.
 
 ```cs
-...
+using Dissonity;
+using Dissonity.Models;
+using Dissonity.Models.Builders;
+
 [DissonityConfig]
 public class DissonityUserConfiguration : SdkConfiguration<MyServerRequest, MyServerResponse>
 {
@@ -63,7 +78,7 @@ public class DissonityUserConfiguration : SdkConfiguration<MyServerRequest, MySe
     // https://discord.com/developers/docs/activities/development-guides#disabling-logging
     public override bool DisableConsoleLogOverride => true;
 
-    public override bool DisableDissonityInfoLogs => true;
+    public override bool DisableDissonityInfoLogs => false;
 
     // If you want to call PatchUrlMappings before initialization, use this setting
     /*public override MappingBuilder[] Mappings => new MappingBuilder[] {
@@ -74,7 +89,11 @@ public class DissonityUserConfiguration : SdkConfiguration<MyServerRequest, MySe
         }
     };*/
 }
-...
+
+// If you want to get or send data to your server while authenticating, define it here.
+// You can access the response object in the Api.Initialize return value.
+public class MyServerRequest : ServerTokenRequest {}
+public class MyServerResponse : ServerTokenResponse {}
 ```
 
 ## 📲 Sending and receiving 📲
