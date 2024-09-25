@@ -9,7 +9,7 @@ This wiki documents version 2 for testers, which is currently in a **testing/alp
 
 # 🎮 Dissonity v2 Indev Home 🎮
 
-(to do: logo will be here)
+(TODO: logo will be here)
 
 Dissonity v2 is a C# implementation of the [Discord Embedded App SDK](https://github.com/discord/embedded-app-sdk) designed for Unity. This project allows you to easily develop and test Discord activities within Unity. Dissonity handles all the communication between the Discord RPC protocol and your application. 
 
@@ -60,7 +60,7 @@ Dissonity's answers are:
 Given all of that, this is the complete v2 schema:
 
 <p align="center">
-  <img alt="version 2 schema" width="500" src="https://i.imgur.com/IeAW9q3.png"/>
+  <img alt="version 2 complete schema" width="500" src="https://i.imgur.com/IeAW9q3.png"/>
 </p>
 
 > [!NOTE]  
@@ -71,8 +71,8 @@ I found that it's easier to display the game if it's inside another iframe, but 
 
 - RPC Protocol: Discord client protocol that uses JavaScript's [postMessage](https://discord.com/developers/docs/activities/how-activities-work) for communication
 - Bridge: Generally a JavaScript file that handles the communication between Discord and Unity
-- RpcBridge: Bridge that interacts directly with the Discord client
-- IframeBridge: Bridge that receives data from the RpcBridge and sends it to Unity
+- RpcBridge: Bridge that communicates directly with the Discord client
+- IframeBridge: Bridge that interacts with the RpcBridge and Unity
 - DissonityBridge: C# module that sends or receives data from the IframeBridge
 - API or DissonityApi: Public C# interface that enables functionality to users
 
