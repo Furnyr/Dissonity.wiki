@@ -5,9 +5,9 @@
 
 Unlike other implementations of the Embedded App SDK, Dissonity isn't used via a class instance; the API is static. This way, the information is easily accessible through scene changes and you don't need to use something like a singleton to keep access to the instance.
 
-## Api properties
+## API properties
 
-Api properties expose data without the need of any RPC command.
+API properties expose data without the need of any RPC command.
 
 - [Query parameters](https://discord.com/developers/docs/activities/how-activities-work#activity-lifecycle) \*
 - Current user id
@@ -15,7 +15,7 @@ Api properties expose data without the need of any RPC command.
 - Initialized? boolean
 - IsMock? boolean.
 
-\* When [mock mode] is enabled, query parameters are getters for mock data.
+\* When [mock mode](https://github.com/Furnyr/Dissonity/wiki/Mock) is enabled, query parameters are getters for mock data.
 
 ## Multi Event
 
