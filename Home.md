@@ -5,7 +5,7 @@
 This wiki documents version 2 for testers, which is currently in a **testing/alpha** phase. Everything here is subject to change and potentially unstable. <br> You should have some web technology knowledge before proceeding.
 
 > [!NOTE]
-> Dissonity is intended to be compatible with all LTS versions.
+> Dissonity is intended to be compatible with every version above 2021.3 LTS
 
 # 🎮 Dissonity v2 Indev Home 🎮
 
