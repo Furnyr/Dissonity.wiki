@@ -1,6 +1,8 @@
 
 # 🛠️ Design 🛠️
 
+As Dissonity is now a completely client-side SDK, it's expected that the developer implements the [code exchange](https://discord.com/developers/docs/activities/building-an-activity#step-5-authorizing-authenticating-users) on their backend. Dissonity will make a request to the specified path (read about configuration below) with a JSON payload and a `code` property. The server is expected to return a JSON payload with a `token` property.
+
 ## Static SDK
 
 Unlike other implementations of the Embedded App SDK, Dissonity isn't used via a class instance; the API is static. This way, the information is easily accessible through scene changes and you don't need to use something like a singleton to keep access to the instance.
