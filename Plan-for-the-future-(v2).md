@@ -28,3 +28,7 @@ This change would required the concept of "internal subscription", since even if
 ## Unit testing?
 
 Maybe adding some kind of tests would be a good idea in the long run. I'm open for feedback.
+
+## Pure web build
+
+I'm considering how to support web-only activities too.
