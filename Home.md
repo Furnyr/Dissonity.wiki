@@ -86,3 +86,6 @@ I found that it's easier to display the game if it's inside another iframe, but 
 I think that's a good breakdown, but still, it never hurts to know more.
 - https://discord.com/developers/docs/activities/overview
 - https://discord.com/developers/docs/activities/development-guides#activity-development-guides
+
+> [!TIP]
+> When making a build, make sure to change the platform to WebGL and use the Dissonity WebGL template. You can also check "Development Build", this will build the game faster at the cost of slower loading within Discord.
