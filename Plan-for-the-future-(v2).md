@@ -37,4 +37,4 @@ I'm considering how to support web-only activities too.
 
 ## ⚒️ Known issues ⚒️
 
-I'm aware that there's issues with the screen resizing, I'm still researching this.
+I'm aware that there's issues with the screen resizing or going black, I'm still researching this.
