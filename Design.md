@@ -273,3 +273,6 @@ Discord ids (snowflakes) are strings, while permissions are longs.
 ## How much of the official SDK does Dissonity cover?
 
 Dissonity will cover all features from the official SDK or offer something to achieve the same. Currently, the only features that Dissonity doesn't cover are unreleased commands and events, **PermissionUtils** and **PriceUtils**.
+
+> [!NOTE]
+> Just as I was wrapping this documentation up, the official SDK went into general availability. New features are to be implemented yet.
