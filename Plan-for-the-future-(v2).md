@@ -32,3 +32,9 @@ Maybe adding some kind of tests would be a good idea in the long run. I'm open f
 ## Pure web build
 
 I'm considering how to support web-only activities too.
+
+<br>
+
+## ⚒️ Known issues ⚒️
+
+I'm aware that there's issues with the screen resizing, I'm still researching this.
