@@ -67,11 +67,3 @@ There's no problem with making a build with a mock object in the scene, since it
 ### Limitations
 
 The only current limitation of the mock object is that it can't return mock channel messages. Messages are complex structures and I don't think they are necessary for activity development, but I'm open to hearing another opinion.
-
-### Api.Mock.EnableMock
-
-Currently, the API has a public method (that is used internally by the mock object) that enables API Mock mode. This could be handy if a developer needed to test something that wouldn't require mock data, but I'm still doubting if it should be public, since its use cases are very limited.
-
-### TODO
-
-I will add a warning when there's more than one mock in the scene.
