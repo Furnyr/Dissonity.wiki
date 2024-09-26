@@ -1,4 +1,4 @@
-# Exceptions
+# 💥 Exceptions 💥
 
 Exceptions thrown by Dissonity are always marked in the method's comment summary. There are only 2 custom exceptions:
 
