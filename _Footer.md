@@ -1,0 +1,1 @@
+[Next page ➡️](https://github.com/Furnyr/Dissonity/wiki/Design)
