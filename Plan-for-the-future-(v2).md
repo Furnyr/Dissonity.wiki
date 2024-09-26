@@ -17,7 +17,7 @@ Even though version 2 is (mostly) functional, there's still lots of things to do
 
 For now, this is everything that could change soon:
 
-## [Mock limitations and API](https://github.com/Furnyr/Dissonity/wiki/Mock#considering)
+## [Mock limitations](https://github.com/Furnyr/Dissonity/wiki/Mock#considering)
 
 ## Api.User and Api.GuildMember properties
 
