@@ -90,3 +90,11 @@ I think that's a good breakdown, but still, it never hurts to know more.
 
 > [!TIP]
 > When making a build, make sure to change the platform to WebGL and use the Dissonity WebGL template. You can also check "Development Build", this will build the game faster at the cost of slower loading within Discord.
+
+## Testing new changes
+
+If you were testing version 2 before something was added, you should:
+- Read ALPHA_CHANGELOG.md
+- Delete your Unity build files
+- Delete your WebGLTemplates folder
+- Check if you need to pull the example server
