@@ -12,6 +12,7 @@ Unlike other implementations of the Embedded App SDK, Dissonity isn't used via a
 API properties expose data without the need of any RPC command.
 
 - [Query parameters](https://discord.com/developers/docs/activities/how-activities-work#activity-lifecycle) \*
+- SdkVersion
 - Current user id
 - [Configuration](https://github.com/Furnyr/Dissonity/wiki/Design#%EF%B8%8F-configuration-%EF%B8%8F)
 - Initialized? boolean
