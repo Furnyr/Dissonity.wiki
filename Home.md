@@ -71,6 +71,7 @@ I found that it's easier to display the game if it's inside another iframe, but 
 - Bridge: Generally a JavaScript file that handles the communication between Discord and Unity
 - RpcBridge: Bridge that communicates directly with the Discord client
 - IframeBridge: Bridge that interacts with the RpcBridge and Unity
+- BridgeLib: Refers to both JavaScript bridges
 - DissonityBridge: C# module that sends or receives data from the IframeBridge
 - API or DissonityApi: Public C# interface that enables functionality to users
 
