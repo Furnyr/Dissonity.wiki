@@ -15,10 +15,13 @@ API properties expose data without the need of any RPC command.
 - SdkVersion
 - Current user id
 - [Configuration](https://github.com/Furnyr/Dissonity/wiki/Design#%EF%B8%8F-configuration-%EF%B8%8F)
-- Initialized? boolean
-- IsMock? boolean.
+- Initialized? boolean \*\*
+- Ready? boolean \*\*
+- IsMock? boolean
 
 \* When [mock mode](https://github.com/Furnyr/Dissonity/wiki/Mock) is enabled, query parameters are getters for mock data.
+
+\*\* **Initialized** is true after `Api.Initialize` is called. **Ready** is true if the initialization was successful.
 
 ## Multi Event
 
