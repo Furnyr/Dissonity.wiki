@@ -69,6 +69,7 @@ I found that it's easier to display the game if it's inside another iframe, but 
 
 - RPC Protocol: Discord client protocol that uses JavaScript's [postMessage](https://discord.com/developers/docs/activities/how-activities-work) for communication
 - Bridge: Generally a JavaScript file that handles the communication between Discord and Unity
+- Bridge interaction: Communication between C# and JS that doesn't get to the Discord client
 - RpcBridge: Bridge that communicates directly with the Discord client
 - IframeBridge: Bridge that interacts with the RpcBridge and Unity
 - BridgeLib: Refers to both JavaScript bridges
