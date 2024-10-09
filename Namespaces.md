@@ -77,6 +77,7 @@ Developers will never need to instantiate any of these models, they're exclusive
 - `Sku`
 - `SkuPrice`
 - `SkuType`
+- `SkuFlags`
 - `ThermalStateType`
 - `Timeframe`
 - `User`
