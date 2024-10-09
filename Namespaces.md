@@ -53,8 +53,8 @@ Developers will never need to instantiate any of these models, they're exclusive
 - `EmbedFooter`
 - `EmbedProvider`
 - `Emoji`
-- `Entitlement❌🔒`
-- `EntitlementType❌🔒`
+- `Entitlement`
+- `EntitlementType`
 - `GuildMember`
 - `GuildMemberRpc`
 - `Image`
@@ -73,9 +73,9 @@ Developers will never need to instantiate any of these models, they're exclusive
 - `Platform`
 - `Reaction`
 - `ReadyConfig`
-- `Sku❌🔒`
-- `SkuPrize❌🔒`
-- `SkuType❌🔒`
+- `Sku`
+- `SkuPrice`
+- `SkuType`
 - `ThermalStateType`
 - `Timeframe`
 - `User`
