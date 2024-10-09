@@ -97,4 +97,5 @@ If you were testing version 2 before something was added, you should:
 - Read ALPHA_CHANGELOG.md
 - Delete your Unity build files
 - Delete your WebGLTemplates folder
+- Delete the mock object
 - Check if you need to pull the example server
