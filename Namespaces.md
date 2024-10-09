@@ -44,6 +44,7 @@ Developers will never need to instantiate any of these models, they're exclusive
 - `AuthorizeResponseType`
 - `AvatarDecoration`
 - `BaseUser❓`
+- `CurrencyCode`
 - `ChannelMention`
 - `ChannelType`
 - `ConsoleLevel`
