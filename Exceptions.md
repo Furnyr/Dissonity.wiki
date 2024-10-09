@@ -8,4 +8,4 @@ Exceptions thrown by Dissonity are always marked in the method's comment summary
 
 ### OutsideDiscordException
 
-- Thrown by the Api.Initialize method when the "frame_id" query parameter is not defined, or it's running inside the Unity editor without a mock.
+- Thrown by the Api.Initialize method when the query parameters are not defined, or it's running inside the Unity editor without a mock.
