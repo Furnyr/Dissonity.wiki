@@ -19,10 +19,14 @@ API properties expose data without the need of any RPC command.
 - Initialized? boolean \*\*
 - Ready? boolean \*\*
 - IsMock? boolean
+- SyncedUser \*\*\*
+- SyncedGuildMemberRpc \*\*\*
 
 \* When [mock mode](https://github.com/Furnyr/Dissonity/wiki/Mock) is enabled, query parameters are getters for mock data.
 
 \*\* **Initialized** is true after `Api.Initialize` is called. **Ready** is true if the initialization was successful.
+
+\*\*\* Read more [here](https://github.com/Furnyr/Dissonity/wiki/Design#%EF%B8%8F-configuration-%EF%B8%8F)
 
 ## Multi Event
 
@@ -75,26 +79,35 @@ using Dissonity.Models.Builders;
 [DissonityConfig]
 public class DissonityUserConfiguration : SdkConfiguration<MyServerRequest, MyServerResponse>
 {
-    public override string ClientId => "your-client-id";
+    // Hover over properties for more information!
 
-    public override string[] OauthScopes => new string[] { OauthScope.Identify /*, your-oauth-scopes*/ };
+    // Initialization
+    public override long ClientId => 123456789123456;
 
-    // Path where your backend exchanges an access token
+    public override string[] OauthScopes => new string[] { OauthScope.Identify, /*, your-oauth-scopes*/ };
+
     public override string TokenRequestPath => "/api/token";
 
-    // https://discord.com/developers/docs/activities/development-guides#disabling-logging
-    public override bool DisableConsoleLogOverride => true;
-
+    // Logging
     public override bool DisableDissonityInfoLogs => false;
-
+    
     // If you want to call PatchUrlMappings before initialization, use this setting
     /*public override MappingBuilder[] Mappings => new MappingBuilder[] {
-        new MappingBuilder()
+        new()
         {
             Prefix = "/foo",
             Target = "foo.com"
         }
     };*/
+
+    // Utils
+    public override bool SynchronizeUser => false;
+    public override bool SynchronizeGuildMemberRpc => false;
+
+    // App resolution
+    public override ScreenResolution DesktopResolution => ScreenResolution.Viewport;
+    public override ScreenResolution MobileResolution => ScreenResolution.Dynamic;
+    public override ScreenResolution WebResolution => ScreenResolution.Dynamic;
 }
 
 // If you want to get or send data to your server while authenticating, define it here.
@@ -102,6 +115,12 @@ public class DissonityUserConfiguration : SdkConfiguration<MyServerRequest, MySe
 public class MyServerRequest : ServerTokenRequest {}
 public class MyServerResponse : ServerTokenResponse {}
 ```
+
+### Structure synchronization
+
+The API properties `SyncedUser` and `SyncedGuildMemberRpc` are only available if `SynchronizeUser` or `SynchronizeGuildMemberRpc` are enabled respectively.
+
+When this setting is enabled, Dissonity will automatically subscribe to the RPC to keep those properties up to date with the current state.
 
 ## 📲 Sending and receiving 📲
 
@@ -245,6 +264,22 @@ var listener2 = await Api.Subscribe.SpeakingStart(Api.ChannelId, (data) =>
 Api.Unsubscribe(listener1);
 ```
 
+<br>
+
+You can also call Api.Unsubscribe passing the listener method and the corresponding type parameter:
+
+<br>
+
+```cs
+await Api.Subscribe.SpeakingStart(Api.ChannelId, Listener);
+
+void Listener(SpeakingData data)
+{
+    Debug.Log("Listener called!");
+    Api.Unsubscribe<SpeakingData>(Listener);
+}
+```
+
 ## Other unsubscribe methods
 
 If you don't have access to the subscription reference, you can still remove all the listeners from a specific event or clear every listener from every event:
@@ -271,13 +306,10 @@ All the functionality that can't be classified into a subclass (like commands or
 
 ## Long or string?
 
-Discord ids (snowflakes) are strings, while permissions are longs.
+Discord ids (snowflakes), permissions and flags are longs. Other non-snowflake ids (like the activity instance id) are strings.
 
 <br>
 
 ## How much of the official SDK does Dissonity cover?
 
-Dissonity will cover all features from the official SDK or offer something to achieve the same. Currently, the only features that Dissonity doesn't cover are unreleased commands and events, **PermissionUtils** and **PriceUtils**.
-
-> [!NOTE]
-> Just as I was wrapping this documentation up, the official SDK went into general availability. New features are to be implemented yet.
+Dissonity will cover all features from the official SDK or offer something to achieve the same.
