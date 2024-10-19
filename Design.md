@@ -26,7 +26,7 @@ API properties expose data without the need of any RPC command.
 
 \*\* **Initialized** is true after `Api.Initialize` is called. **Ready** is true if the initialization was successful.
 
-\*\*\* Read more [here](https://github.com/Furnyr/Dissonity/wiki/Design#%EF%B8%8F-configuration-%EF%B8%8F)
+\*\*\* Read more [here](https://github.com/Furnyr/Dissonity/wiki/Design#structure-synchronization)
 
 ## Multi Event
 
