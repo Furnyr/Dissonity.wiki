@@ -15,7 +15,7 @@ void DissonityLog(object message)
 - **GetMockSnowflake**: Returns a unique snowflake id for testing purposes.
 
 ```cs
-string GetMockSnowflake()
+long GetMockSnowflake()
 ```
 
 <br>
