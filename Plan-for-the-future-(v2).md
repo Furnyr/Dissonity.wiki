@@ -7,7 +7,6 @@ Even though version 2 is (mostly) functional, there's still lots of things to do
 - Writing user-friendly documentation for the final release
 - Adding or removing certain features
 - Repository stuff (READMEs, licenses, contribution guidelines...)
-- If the developer-preview ends soon, implementing the new features ([it literally ended](https://discord.com/developers/docs/change-log#activities-general-availability) as I typed it, oh my... 😭)
 
 <br>
 
@@ -19,7 +18,13 @@ For now, this is everything that could change soon:
 
 ## [Mock limitations](https://github.com/Furnyr/Dissonity/wiki/Mock#considering)
 
-## Api.User and Api.GuildMember properties
+## ✅ Api.User and Api.GuildMember properties
+
+<br>
+
+> Api.SyncedUser and Api.SyncedGuildMemberRpc have been added
+
+<br>
 
 If the developer is using the `identify` and/or `guilds.members.read` [OAuth2 scopes](https://discord.com/developers/docs/topics/oauth2#shared-resources-oauth2-scopes), Dissonity could (optionally) automatically subscribe to `CurrentUserUpdate` and/or `CurrentGuildMemberUpdate` events and allow them to access the up-to-date objects through these properties.
 
@@ -29,7 +34,7 @@ This change would required the concept of "internal subscription", since even if
 
 Maybe adding some kind of tests would be a good idea in the long run. I'm open for feedback.
 
-## Pure web build
+## ✅ Pure web build
 
 I'm considering how to support web-only activities too.
 
@@ -37,4 +42,4 @@ I'm considering how to support web-only activities too.
 
 ## ⚒️ Known issues ⚒️
 
-I'm aware that there's issues with the screen resizing or going black, I'm still researching this.
+✅ I'm aware that there's issues with the screen resizing or going black, I'm still researching this.
