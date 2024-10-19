@@ -55,23 +55,13 @@ Dissonity's answers are:
 2. User information is added to the JavaScript bridges post-processing the Unity build, then the communication occurs by:
 3. A custom WebGL template that allows Dissonity to load JavaScript before the Unity build
 
-Given all of that, this is the complete v2 schema:
-
-<p align="center">
-  <img alt="version 2 complete schema" width="500" src="https://i.imgur.com/IeAW9q3.png"/>
-</p>
-
-> [!NOTE]  
-> "Why is the build inside a nested iframe?" <br>
-I found that it's easier to display the game if it's inside another iframe, but if during development this nested iframe proves to be unnecessary, the implementation will change.
-
 ## 🧩 Terms 🧩
 
 - RPC Protocol: Discord client protocol that uses JavaScript's [postMessage](https://discord.com/developers/docs/activities/how-activities-work) for communication
 - Bridge: Generally a JavaScript file that handles the communication between Discord and Unity
 - Bridge interaction: Communication between C# and JS that doesn't get to the Discord client
 - RpcBridge: Bridge that communicates directly with the Discord client
-- IframeBridge: Bridge that interacts with the RpcBridge and Unity
+- InterfaceBridge: Bridge that allows Unity to send messages to the RpcBridge
 - BridgeLib: Refers to both JavaScript bridges
 - DissonityBridge: C# module that sends or receives data from the IframeBridge
 - API or DissonityApi: Public C# interface that enables functionality to users
