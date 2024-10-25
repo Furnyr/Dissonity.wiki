@@ -77,7 +77,7 @@ Developers will never need to instantiate any of these models, they're exclusive
 - `OrientationLockStateType`
 - `OrientationType`
 - `Participant`
-- `Permission`
+- `PermissionFlags`
 - `Platform`
 - `PremiumType`
 - `Reaction`
