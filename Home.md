@@ -43,7 +43,7 @@ Activities are just web pages inside iframes in the Discord client. Unity gives 
 
 ---
 
-Now, what if we actually want to have interaction with the Discord client? Like receiving the players' names, displaying rich presence, getting the user's locale... Then we need to:
+Now, what if we actually want to have interaction with the Discord client? Like receiving the players' names, displaying rich presence, getting the user's locale, etc. Then we need to:
 
 1. Find a way to send messages to the Discord client
 2. Implement a handshake, authorization and authentication through RPC
@@ -51,8 +51,8 @@ Now, what if we actually want to have interaction with the Discord client? Like 
 
 Dissonity's answers are:
 
-1. A system of JavaScript bridges that interoperate with C#
-2. User information is added to the JavaScript bridges post-processing the Unity build, then the communication occurs by:
+1. A system that can interact with both JavaScript and C# (hiRPC)
+2. User information is added post-processing the Unity build, then the communication occurs by:
 3. A custom WebGL template that allows Dissonity to load JavaScript before the Unity build
 
 ## 🧩 Terms 🧩
