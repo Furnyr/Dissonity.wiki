@@ -37,8 +37,8 @@ If you read the [Home](https://github.com/Furnyr/Dissonity/wiki) page, you know 
 
 And the answers are
 
-1. The RpcBridge handles that scenario too, sending a message to Unity once it's ready
-2. The RpcBridge saves the initial data until Unity is ready, then it's sent
+1. A message is sent to Unity through hiRPC once it's ready
+2. The initial data is saved until Unity is ready, then it's sent
 
 While using the official Embedded App SDK, you have a ready event, an authorize response and an authenticate response. In Dissonity, there's only a **MultiEvent** that holds all that data and it's received when the RPC connection is established.
 
@@ -49,7 +49,7 @@ using Dissonity.Events;
 namespace Dissonity.Models
 {
     /// <summary>
-    /// This is not a normal RPC event, this "event" is sent by the RpcBridge
+    /// This is not a normal RPC event, this "event" is sent through hiRPC
     /// once the authentication process has finished successfully and Unity has loaded.
     /// </summary>
     public class MultiEvent
@@ -69,7 +69,7 @@ namespace Dissonity.Models
 
 Since the initial connection occurs before Unity loads, there must be a way for users to set their OAuth2 scopes, client id, etc.
 
-That's where the **DissonityConfig** attribute comes in. You can create a default configuration file with (Right click > Create > Dissonity > Configuration). On build post-processing, this class will be accessed to update the RpcBridge to include its data.
+That's where the **DissonityConfig** attribute comes in. You can create a default configuration file with (Right click > Create > Dissonity > Configuration). On build post-processing, this class will be accessed to update the hiRPC files to include its data.
 
 ```cs
 using Dissonity;
@@ -128,7 +128,7 @@ The home page covers the basic flow between Unity and Discord, but what's going 
 
 ## Api.Initialize
 
-Before using the Dissonity API, we need to make sure that the RpcBridge has successfully established a connection. Awaiting the Initialize method does just that and returns the MultiEvent instance:
+Before using the Dissonity API, we need to make sure that the hiRPC has successfully established a connection. Awaiting the Initialize method does just that and returns the MultiEvent instance:
 
 ```cs
 using UnityEngine;
@@ -149,10 +149,7 @@ public class NewBehaviourScript : MonoBehaviour
 
 Api.Commands is another static class. It holds methods used to, you guessed it, send RPC commands.
 
-When a method from Api.Commands is called, the command object is sent to the IframeBridge, that will send it to the RpcBridge and to the Discord Client. Then the response is almost the same process inverted, with the IframeBridge sending the response back to the DissonityBridge and completing the task.
-
-> [!NOTE]
-> Both Dissonity API and bridge can send messages to the IframeBridge, but the IframeBridge can only send messages to the DissonityBridge.
+When a method from Api.Commands is called, the command object is sent to hiRPC, that will send it to the Discord Client. Then the response is the same process inverted, with hiRPC sending the response back to the DissonityBridge and completing the task.
 
 ```cs
 using UnityEngine;
