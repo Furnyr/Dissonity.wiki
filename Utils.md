@@ -6,7 +6,7 @@ The word "utils" refers to useful extra functionality that Dissonity offers:
 
 ## Dissonity.Utils
 
-- **DissonityLog**(object): Passes the object to Unity's Debug.Log, but adding "[Dissonity]: " before. Its main use case is being able to filter by the word "Dissonity" in the console while testing the activity in Discord. There's also **DissonityLogWarning** and **DissonityLogError**.
+- **DissonityLog**(object): Passes the object to Unity's Debug.Log, but adding "[Dissonity] " before. Its main use case is being able to filter by the word "Dissonity" in the console while testing the activity in Discord. There's also **DissonityLogWarning** and **DissonityLogError**.
 
 ```cs
 void DissonityLog(object message)
