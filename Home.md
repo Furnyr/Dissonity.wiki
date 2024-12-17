@@ -4,15 +4,12 @@
 > [!WARNING]
 This wiki documents version 2 for testers, which is currently in a **testing/alpha** phase. Everything here is subject to change and potentially unstable. <br> You should have some web technology knowledge before proceeding.
 
-> [!WARNING]
-The hiRPC module is experimental, so it's not currently documented.
-
 > [!NOTE]
 > Dissonity is intended to be compatible with every version above 2021.3 LTS
 
-# 🎮 Dissonity v2 Indev Home 🎮
+# 🎮 Dissonity Alpha 4 v2 Home 🎮
 
-Dissonity v2 is a C# implementation of the [Discord Embedded App SDK](https://github.com/discord/embedded-app-sdk) designed for Unity. This project allows you to easily develop and test Discord activities within Unity. Dissonity handles all the communication between the Discord RPC protocol and your application. 
+Dissonity v2 is more than a C# implementation of the [Discord Embedded App SDK](https://github.com/discord/embedded-app-sdk). It is an SDK designed for Unity that provides you with everything you need to easily develop a Discord activity with Unity. Dissonity handles all the communication between the Discord RPC protocol and your application. 
 
 <br>
 
@@ -61,11 +58,10 @@ Dissonity's answers are:
 ## 🧩 Terms 🧩
 
 - RPC Protocol: Discord client protocol that uses JavaScript's [postMessage](https://discord.com/developers/docs/activities/how-activities-work) for communication
-- Bridge: Generally a JavaScript file that handles the communication between Discord and Unity
+- Bridge: Component that allows communication between two or more systems
 - Bridge interaction: Communication between C# and JS that doesn't get to the Discord client
-- RpcBridge: Bridge that communicates directly with the Discord client
-- InterfaceBridge: Bridge that allows Unity to send messages to the RpcBridge
-- BridgeLib: Refers to both JavaScript bridges
+- hiRPC: Bridge that allows communication with Discord and the JS level
+- hiRPC Interface: hiRPC implementation for Unity
 - DissonityBridge: C# module that sends or receives data from the IframeBridge
 - API or DissonityApi: Public C# interface that enables functionality to users
 
