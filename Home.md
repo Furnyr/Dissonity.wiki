@@ -7,7 +7,7 @@ This wiki documents version 2 for testers, which is currently in a **testing/alp
 > [!NOTE]
 > Dissonity is intended to be compatible with every version above 2021.3 LTS
 
-# 🎮 Dissonity Alpha 4 v2 Home 🎮
+# 🎮 Alpha 4 v2 Home 🎮
 
 Dissonity v2 is more than a C# implementation of the [Discord Embedded App SDK](https://github.com/discord/embedded-app-sdk). It is an SDK designed for Unity that provides you with everything you need to easily develop a Discord activity with Unity. Dissonity handles all the communication between the Discord RPC protocol and your application. 
 
