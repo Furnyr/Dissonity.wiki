@@ -60,7 +60,7 @@ Dissonity's answers are:
 - RPC Protocol: Discord client protocol that uses JavaScript's [postMessage](https://discord.com/developers/docs/activities/how-activities-work) for communication
 - Bridge: Component that allows communication between two or more systems
 - Bridge interaction: Communication between C# and JS that doesn't get to the Discord client
-- hiRPC: Bridge that allows communication with Discord and the JS level
+- [hiRPC](https://github.com/Furnyr/Dissonity/wiki/hiRPC): Bridge that allows communication with Discord and the JS level
 - hiRPC Interface: hiRPC implementation for Unity
 - DissonityBridge: C# module that sends or receives data from the IframeBridge
 - API or DissonityApi: Public C# interface that enables functionality to users
