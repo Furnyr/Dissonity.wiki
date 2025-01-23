@@ -6,10 +6,6 @@ But this creates another problem: we abstract all functionality from the JavaScr
 
 This is where hiRPC comes in. It is a module that allows interoperability in Dissonity projects. 
 
-## What is it?
-
-It is a WebAssembly module and a few helper scripts. The current version (that is still experimental) is compiled from Rust.
-
 ## How does it work?
 
 The module is imported when the activity starts and resides in `globalThis.dso_hirpc`.
